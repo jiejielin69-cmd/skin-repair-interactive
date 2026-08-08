@@ -9,12 +9,403 @@
       content="荷风入境美容师培训：从皮肤受损层定位到产品修护组合的交互式课堂工具。"
     />
     <title>荷风入境 · 层层修护</title>
-    <link rel="stylesheet" href="styles.css" />
+    <!-- A small inline mobile baseline keeps the lesson usable when a webview delays external CSS. -->
+    <style id="mobile-fallback">
+      :root {
+        color-scheme: dark;
+        --fallback-ink: #f2efe7;
+        --fallback-muted: #858b83;
+        --fallback-bg: #101311;
+        --fallback-surface: #151916;
+        --fallback-line: rgba(235, 235, 219, 0.14);
+        --fallback-accent: #d8bb83;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-width: 320px;
+        margin: 0;
+        background: var(--fallback-bg);
+        color: var(--fallback-ink);
+      }
+
+      body {
+        overflow-x: hidden;
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      @media (max-width: 700px) {
+        .site-shell {
+          width: 100%;
+          min-height: 100vh;
+          padding: 0 16px 22px;
+        }
+
+        .topbar {
+          min-height: 70px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          border-bottom: 1px solid var(--fallback-line);
+        }
+
+        .brand {
+          display: inline-flex;
+          min-width: 0;
+          align-items: center;
+          gap: 10px;
+          color: var(--fallback-ink);
+          text-decoration: none;
+        }
+
+        .brand-mark {
+          width: 32px;
+          height: 32px;
+          display: grid;
+          flex: 0 0 32px;
+          place-items: center;
+          border: 1px solid rgba(216, 187, 131, 0.6);
+          border-radius: 50%;
+          color: var(--fallback-accent);
+        }
+
+        .brand-copy {
+          min-width: 0;
+          display: grid;
+          gap: 2px;
+        }
+
+        .brand-copy strong {
+          overflow: hidden;
+          font-size: 13px;
+          font-weight: 600;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .brand-copy small {
+          color: var(--fallback-muted);
+          font-size: 8px;
+          letter-spacing: 0.18em;
+        }
+
+        .session-label {
+          min-width: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          color: var(--fallback-muted);
+          font-size: 9px;
+          white-space: nowrap;
+        }
+
+        .session-label span:last-child {
+          max-width: 118px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        main {
+          padding: 34px 0 42px;
+        }
+
+        .intro {
+          max-width: 100%;
+          margin-bottom: 28px;
+        }
+
+        .intro h1 {
+          max-width: 100%;
+          margin: 13px 0;
+          font-size: 36px;
+          line-height: 1.12;
+          overflow-wrap: anywhere;
+        }
+
+        .intro p {
+          max-width: 100%;
+          margin: 0;
+          color: #c3c4ba;
+          font-size: 13px;
+          line-height: 1.7;
+          overflow-wrap: anywhere;
+        }
+
+        .lesson-grid {
+          display: block;
+        }
+
+        .anatomy-panel,
+        .detail-panel {
+          min-width: 0;
+          border: 1px solid var(--fallback-line);
+          border-radius: 8px;
+          background: var(--fallback-surface);
+        }
+
+        .anatomy-panel {
+          padding: 20px 15px 18px;
+          overflow: hidden;
+        }
+
+        .section-heading {
+          min-height: 41px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-bottom: 16px;
+          border-bottom: 1px solid var(--fallback-line);
+        }
+
+        .section-heading h2 {
+          margin: 8px 0 0;
+          font-size: 21px;
+          font-weight: 400;
+        }
+
+        .section-note {
+          color: var(--fallback-muted);
+          font-size: 10px;
+          white-space: nowrap;
+        }
+
+        .anatomy-stage {
+          min-height: 470px;
+          display: flex;
+          align-items: stretch;
+          justify-content: center;
+          padding: 30px 0;
+        }
+
+        .skin-stack {
+          width: 100%;
+          min-height: 410px;
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+        }
+
+        .layer-slice {
+          min-height: 49px;
+          width: 100%;
+          display: grid;
+          grid-template-columns: 27px minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 8px;
+          padding: 9px 8px;
+          overflow: hidden;
+          border: 1px solid rgba(216, 187, 131, 0.32);
+          border-radius: 6px;
+          background: #1a201c;
+          color: var(--fallback-ink);
+          text-align: left;
+          touch-action: manipulation;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .layer-copy {
+          min-width: 0;
+          display: grid;
+          gap: 4px;
+        }
+
+        .layer-copy strong {
+          overflow: hidden;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 1.15;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .layer-copy small {
+          overflow: hidden;
+          color: var(--fallback-muted);
+          font-size: 8px;
+          line-height: 1.1;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .layer-signal {
+          padding: 4px 5px;
+          border: 1px solid rgba(216, 187, 131, 0.3);
+          border-radius: 3px;
+          color: var(--fallback-accent);
+          font-size: 8px;
+          white-space: nowrap;
+        }
+
+        .anatomy-footer {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 9px 13px;
+          padding-top: 16px;
+          border-top: 1px solid var(--fallback-line);
+        }
+
+        .footer-caption {
+          width: 100%;
+          color: var(--fallback-muted);
+          font-size: 10px;
+          line-height: 1.5;
+        }
+
+        .detail-panel {
+          min-height: 0;
+          margin-top: 16px;
+          overflow: hidden;
+          background: #1a1f1c;
+        }
+
+        .panel-topline {
+          min-height: 59px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 19px;
+          border-bottom: 1px solid var(--fallback-line);
+        }
+
+        .detail-content {
+          padding: 24px 19px 25px;
+        }
+
+        .layer-heading {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          padding-bottom: 20px;
+          border-bottom: 1px solid var(--fallback-line);
+        }
+
+        .layer-heading h2 {
+          margin: 0;
+          font-size: 32px;
+          font-weight: 400;
+          line-height: 1.1;
+          overflow-wrap: anywhere;
+        }
+
+        .layer-heading p {
+          margin: 7px 0 0;
+          color: var(--fallback-accent);
+          font-size: 9px;
+          letter-spacing: 0.12em;
+        }
+
+        .diagnosis p,
+        .repair-focus p {
+          overflow-wrap: anywhere;
+        }
+
+        .product-list {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+          margin-top: 16px;
+        }
+
+        .product-card {
+          min-width: 0;
+          overflow: hidden;
+          border: 1px solid rgba(30, 34, 30, 0.2);
+          border-radius: 5px;
+          background: #f1eee7;
+          color: #252723;
+        }
+
+        .product-visual {
+          height: 88px;
+          display: grid;
+          place-items: center;
+          padding: 8px 10px;
+          background: #efede7;
+        }
+
+        .product-visual img {
+          width: 100%;
+          height: 100%;
+          max-width: 84px;
+          max-height: 72px;
+          object-fit: contain;
+        }
+
+        .product-meta {
+          min-height: 70px;
+          padding: 9px 10px 11px;
+          border-top: 1px solid rgba(32, 35, 31, 0.12);
+        }
+
+        .product-meta strong {
+          display: block;
+          font-size: 13px;
+          font-weight: 600;
+          line-height: 1.35;
+          overflow-wrap: anywhere;
+        }
+
+        .product-meta span {
+          display: block;
+          margin-top: 3px;
+          color: #787970;
+          font-size: 10px;
+          line-height: 1.35;
+          overflow-wrap: anywhere;
+        }
+
+        .panel-nav {
+          min-height: 64px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 19px;
+          border-top: 1px solid var(--fallback-line);
+        }
+
+        .nav-button {
+          min-width: 82px;
+          min-height: 42px;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          color: var(--fallback-muted);
+          touch-action: manipulation;
+        }
+
+        .site-footer {
+          display: flex;
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+          padding-top: 18px;
+          border-top: 1px solid var(--fallback-line);
+          color: var(--fallback-muted);
+          font-size: 9px;
+          line-height: 1.4;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./styles.css?v=20260808-2" />
     <script
       defer
-      src="assets/gsap.min.js"
+      src="./assets/gsap.min.js?v=20260808-2"
     ></script>
-    <script defer src="app.js"></script>
+    <script defer src="./app.js?v=20260808-2"></script>
   </head>
   <body>
     <div class="site-shell">
