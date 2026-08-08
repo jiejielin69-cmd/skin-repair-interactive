@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111312" />
+    <meta
+      name="description"
+      content="荷风入境美容师培训：从皮肤受损层定位到产品修护组合的交互式课堂工具。"
+    />
+    <title>荷风入境 · 层层修护</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      defer
+      src="assets/gsap.min.js"
+    ></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="荷风入境 层层修护">
+          <span class="brand-mark" aria-hidden="true">荷</span>
+          <span class="brand-copy">
+            <strong>荷风入境</strong>
+            <small>SKIN REPAIR LAB</small>
+          </span>
+        </a>
+        <div class="session-label">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>美容师培训 · 讲师模式</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-kicker">TRAINING MODULE <span>/</span> 03</div>
+          <h1 id="page-title">从受损层，到修护方案</h1>
+          <p>
+            先定位肌肤的受损位置，再把问题表现转译成一套可执行的产品组合。
+          </p>
+        </section>
+
+        <div class="lesson-grid">
+          <section class="anatomy-panel" aria-labelledby="anatomy-title">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">01 · LOCATE</span>
+                <h2 id="anatomy-title">皮肤屏障剖面</h2>
+              </div>
+              <span class="section-note">选择受损层</span>
+            </div>
+
+            <div class="anatomy-stage">
+              <div class="stage-ruler" aria-hidden="true">
+                <span>表层</span>
+                <span>深层</span>
+              </div>
+
+              <div
+                class="skin-stack"
+                role="group"
+                aria-label="可选择的六层皮肤剖面"
+              >
+                <button
+                  class="layer-slice layer-film"
+                  type="button"
+                  data-layer="film"
+                  aria-pressed="false"
+                  aria-controls="detail-panel"
+                  style="--tone: #d9b67b; --tone-soft: #8e754e"
+                >
+                  <span class="layer-index">01</span>
+                  <span class="layer-copy">
+                    <strong>皮脂膜</strong>
+                    <small>surface film</small>
+                  </span>
+                  <span class="layer-signal">防护</span>
+                </button>
+
+                <button
+                  class="layer-slice layer-corneum"
+                  type="button"
+                  data-layer="corneum"
+                  aria-pressed="false"
+                  aria-controls="detail-panel"
+                  style="--tone: #edb98b; --tone-soft: #9e6e54"
+                >
+                  <span class="layer-index">02</span>
+                  <span class="layer-copy">
+                    <strong>角质层</strong>
+                    <small>stratum corneum</small>
+                  </span>
+                  <span class="layer-signal">锁水</span>
+                </button>
+
+                <button
+                  class="layer-slice layer-granular"
+                  type="button"
+                  data-layer="granular"
+                  aria-pressed="false"
+                  aria-controls="detail-panel"
+                  style="--tone: #b9c78a; --tone-soft: #697750"
+                >
+                  <span class="layer-index">03</span>
+                  <span class="layer-copy">
+                    <strong>颗粒层</strong>
+                    <small>granular layer</small>
+                  </span>
+                  <span class="layer-signal">透亮</span>
+                </button>
+
+                <button
+                  class="layer-slice layer-spinous"
+                  type="button"
+                  data-layer="spinous"
+                  aria-pressed="false"
+                  aria-controls="detail-panel"
+                  style="--tone: #d99882; --tone-soft: #8c574e"
+                >
+                  <span class="layer-index">04</span>
+                  <span class="layer-copy">
+                    <strong>有棘层</strong>
+                    <small>spinous layer</small>
+                  </span>
+                  <span class="layer-signal">稳定</span>
+                </button>
+
+                <button
+                  class="layer-slice layer-basal"
+                  type="button"
+                  data-layer="basal"
+                  aria-pressed="false"
+                  aria-controls="detail-panel"
+                  style="--tone: #a98ca5; --tone-soft: #68556e"
+                >
+                  <span class="layer-index">05</span>
+                  <span class="layer-copy">
+                    <strong>基底层</strong>
+                    <small>basal layer</small>
+                  </span>
+                  <span class="layer-signal">更新</span>
+                </button>
+
+                <button
+                  class="layer-slice layer-dermis"
+                  type="button"
+                  data-layer="dermis"
+                  aria-pressed="false"
+                  aria-controls="detail-panel"
+                  style="--tone: #c87d81; --tone-soft: #7d4f58"
+                >
+                  <span class="layer-index">06</span>
+                  <span class="layer-copy">
+                    <strong>真皮层</strong>
+                    <small>dermis</small>
+                  </span>
+                  <span class="layer-signal">支撑</span>
+                </button>
+              </div>
+
+              <div class="stage-callout stage-callout-top" aria-hidden="true">
+                <span class="callout-line"></span>
+                <span>屏障表面</span>
+              </div>
+              <div class="stage-callout stage-callout-bottom" aria-hidden="true">
+                <span class="callout-line"></span>
+                <span>组织支撑</span>
+              </div>
+            </div>
+
+            <div class="anatomy-footer">
+              <span class="footer-key"><i class="key-dot key-dot-warm"></i>外部防护</span>
+              <span class="footer-key"><i class="key-dot key-dot-cool"></i>内部更新</span>
+              <span class="footer-caption">同一张脸，受损位置不同，方案也不同。</span>
+            </div>
+          </section>
+
+          <aside
+            class="detail-panel"
+            id="detail-panel"
+            data-testid="detail-panel"
+            aria-live="polite"
+            aria-busy="false"
+          >
+            <div class="panel-topline">
+              <span class="section-kicker">02 · TRANSLATE</span>
+              <span class="panel-state"><i class="state-dot"></i><span data-panel-state>当前层</span></span>
+            </div>
+
+            <div class="detail-content">
+              <div class="layer-heading" data-animate="heading">
+                <span class="detail-number" data-layer-number>01</span>
+                <div>
+                  <h2 data-layer-title>皮脂膜</h2>
+                  <p data-layer-english>surface film</p>
+                </div>
+              </div>
+
+              <div class="diagnosis" data-animate="diagnosis">
+                <span class="block-label">问题判断</span>
+                <p data-layer-diagnosis></p>
+              </div>
+
+              <div class="symptom-block" data-animate="symptoms">
+                <div class="block-heading">
+                  <span class="block-label">顾客可见表现</span>
+                  <span class="block-index">A</span>
+                </div>
+                <div class="symptom-list" data-testid="symptom-list"></div>
+              </div>
+
+              <div class="repair-block" data-animate="repair">
+                <div class="block-heading">
+                  <span class="block-label">产品修护路径</span>
+                  <span class="block-index">B</span>
+                </div>
+                <div class="repair-focus">
+                  <span class="focus-rule"></span>
+                  <p data-layer-focus></p>
+                </div>
+                <div class="product-list" data-testid="product-list"></div>
+              </div>
+            </div>
+
+            <div class="panel-nav">
+              <button class="nav-button" type="button" data-nav="prev" aria-label="上一层">
+                <span class="nav-arrow" aria-hidden="true">←</span>
+                <span>上一层</span>
+              </button>
+              <div class="progress" aria-label="当前层序号">
+                <span data-current-index>01</span><span class="progress-slash">/</span><span>06</span>
+              </div>
+              <button class="nav-button nav-button-next" type="button" data-nav="next" aria-label="下一层">
+                <span>下一层</span>
+                <span class="nav-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>荷风入境 · 美容师培训工具</span>
+        <span>SKIN REPAIR / FIELD GUIDE</span>
+      </footer>
+    </div>
+
+    <noscript>
+      <div class="no-script">请开启 JavaScript 以使用交互式皮肤分层演示。</div>
+    </noscript>
+  </body>
+</html>
